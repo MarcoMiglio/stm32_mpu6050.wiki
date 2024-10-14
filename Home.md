@@ -14,5 +14,5 @@ This page is used as personal reference to track the project development and kee
 ## Table of Contents
 
 1. [Getting Started](./Getting-Started)
-2. [Code Snippets & Tricks](./Code-Snippets-Tricks)
+2. [Code Snippets & Tricks](./Code and Tricks)
 3. [Further Reading & References](./Further-Reading)
