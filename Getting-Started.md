@@ -1,0 +1,1 @@
+TODO: add images to better describe the setup procedure using stm32 cube ice
