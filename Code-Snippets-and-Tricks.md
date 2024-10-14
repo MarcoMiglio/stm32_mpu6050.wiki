@@ -310,5 +310,14 @@ Upon **waking up the MCU** functionalities can be restored by using this lines:
 ```
 
 See [Getting Started](./Getting-Started) for more details about the RTC setup, and external interrupts management.
+On the user side, the RTC callback must be used to manage the interrupt event.
 
+```
+void HAL_RTCEx_WakeUpTimerEventCallback(RTC_HandleTypeDef *hrtc)
+{
+  // other code here...
+  printf("wake from RTC\r\n");
+  rtc_trg = true;
+}
+```
 
