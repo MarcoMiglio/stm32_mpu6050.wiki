@@ -1,0 +1,1 @@
+TODO: add images to better describe the setup procedure using STM32CubeIde
