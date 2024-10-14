@@ -9,3 +9,11 @@ This project focuses on:
 - Optimizing power consumption for battery-powered devices.
 
 This page is used as personal reference to track the project development and keep all the necessary informations localized.
+
+
+## Table of Contents
+
+1. [Getting Started](./Getting-Started)
+2. [Interfacing with MPU6050](./Interfacing-with-MPU6050)
+3. [Code Snippets & Tricks](./Code-Snippets-Tricks)
+4. [Further Reading & References](./Further-Reading)
