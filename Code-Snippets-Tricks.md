@@ -23,3 +23,34 @@ void MPU6050_setupZeroMotionInt(I2C_HandleTypeDef *I2Cx, uint8_t duration, uint8
 In this case zero_motion_duration (1 LSB = 64 ms) and zero_motion_threshold (1 LSB = 2 mg) should be configured for longer duration (few seconds) and higher threshold to avoid entering sleep state while the device is still moving. The main difference between these two motion interrupts is related to the DHPF (digital high pass filter configuration): while the motion interrupt uses "hold-setting", meaning that the DHPF output is given by the difference between the current sample and the sample stored in the MPU6050 before entering sleep state, the zero motion interrupt is based on "High pass filtering" to remove the bias due to gravity and avoid erroneous trigger signals.
 
 ### Internal FIFO buffer
+
+The MPU6050 internal FIFO (1024 bytes) is used to store sensors readings and avoid to continually read the outputs which would require to keep the MCU active. FIFO can be configured using the following code:
+
+```
+void MPU6050_setupFifoBuffer(I2C_HandleTypeDef *I2Cx, uint8_t dlpfMode, uint8_t freqDivider, bool overflowEnabled) {
+  // force gyro output rate to 1kHz
+   MPU6050_setDLPFMode(I2Cx, dlpfMode);
+
+   // frequency divider:
+   MPU6050_setRate(I2Cx, freqDivider);
+
+   // enable sensors writing to FIFO:
+   MPU6050_setXGyroFIFOEnabled(I2Cx, true);
+   MPU6050_setYGyroFIFOEnabled(I2Cx, true);
+   MPU6050_setZGyroFIFOEnabled(I2Cx, true);
+   MPU6050_setAccelFIFOEnabled(I2Cx, true);
+
+   // enable interrupt generation when the FIFO overflows:
+   MPU6050_setIntFIFOBufferOverflowEnabled(I2Cx, overflowEnabled);
+
+   //set trigger event: Active high until interrupt status register is cleared, push-pull configuration
+   MPU6050_setInterruptLatch(I2Cx, 1);
+   MPU6050_setInterruptLatchClear(I2Cx, 0);
+   MPU6050_setInterruptDrive(I2Cx, 0);
+   MPU6050_setInterruptMode(I2Cx, 0);
+
+   // Enable the FIFO here:
+   MPU6050_setFIFOEnabled(I2Cx, true);
+
+}
+```
