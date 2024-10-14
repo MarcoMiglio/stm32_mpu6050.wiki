@@ -182,5 +182,28 @@ Add also this code to initialize the calendar with your own reference:
 
 ```
 
+To allocate a memory region powered during standby mode modify the "..._FLASH.id" file by adding the following lines.
+
+```
+/*Allocate space in RAM2 to store variables between sleep cycles*/
+.ram2 (NOLOAD):
+{
+  _sram2 = .;
+  *(.ram2*)
+  . = ALIGN(4);
+  _eram2 = .;
+} >RAM2
+
+```
+
+After that, variables can be allocated in that memory region by using this code:
+
+
+```
+char mainBuff[BUFFER_SIZE] __attribute__((section(".ram2"))) __attribute__((aligned(4)));
+uint16_t buff_Head __attribute__((section(".ram2"))) __attribute__((aligned(4)));
+
+```
+
 
 ### 2 - Stop mode 2
