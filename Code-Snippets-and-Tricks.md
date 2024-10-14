@@ -245,5 +245,15 @@ Tick must be suspended to avoid unintentionally awaking the MCU. In this case we
   ==> WakeUpCounter = Wake-up Time / Wake-up Time Base = 20 s / 0.0005 s ~= 40000
 
    
-            
+Upon waking up the MCU functionalities can be restored by using this lines:
+
+```
+    HAL_RTCEx_DeactivateWakeUpTimer(&hrtc);
+    
+    // Clock must be rehabilitated given that stop mode runs using the internal low power regulator
+    // which supplies only the LSE oscillator
+    SystemClock_Config();       
+    HAL_ResumeTick();
+```
+         
 
