@@ -139,8 +139,50 @@ The standby mode initialization procedure might look something like this:
   }
 ```
 
+Notice that in standby mode the RTC remains active only if sourced by the LSE.  
+Additionally, while recovering from standby we must skip the RTC initialization code to avoid losing the time reference used to generate the timestamps. This can be done by using the following code inside the MX_RTC_Init() function.
 
+```
+  /* USER CODE BEGIN Check_RTC_BKUP */
 
+  if (__HAL_PWR_GET_FLAG(PWR_FLAG_SB) != RESET) {
+    printf("\n\nWaking from StandBy mode, RTC skip!\r\n");
+    return; // Exit the function to prevent reinitialize RTC
+  } else {
+    printf("\n\nInitializing RTC!\r\n");
+  }
+
+  /* USER CODE END Check_RTC_BKUP */
+```
+  
+Add also this code to initialize the calendar with your own reference:
+
+```
+  /* USER CODE BEGIN RTC_Init 2 */
+
+  // Initialize RTC with user variables:
+   sTime.Hours = startHours;
+   sTime.Minutes = startMinutes;
+   sTime.Seconds = startSeconds;
+   sTime.DayLightSaving = RTC_DAYLIGHTSAVING_NONE;
+   sTime.StoreOperation = RTC_STOREOPERATION_RESET;
+   if (HAL_RTC_SetTime(&hrtc, &sTime, RTC_FORMAT_BCD) != HAL_OK)
+   {
+     Error_Handler();
+   }
+   sDate.WeekDay = RTC_WEEKDAY_MONDAY;
+   sDate.Month = startMonth;
+   sDate.Date = startDate;
+   sDate.Year = startYear;
+
+   if (HAL_RTC_SetDate(&hrtc, &sDate, RTC_FORMAT_BCD) != HAL_OK)
+   {
+     Error_Handler();
+   }
+
+  /* USER CODE END RTC_Init 2 */
+
+```
 
 
 **2 - Stop mode 2**  
