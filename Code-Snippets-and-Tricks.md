@@ -130,21 +130,22 @@ The **standby mode initialization** procedure might look something like this:
     // Other initialization code here...
 
     /** Now enter the standby mode **/
+    
     /* Clear the WU FLAG */
-  __HAL_PWR_CLEAR_FLAG(PWR_FLAG_WU);
+    __HAL_PWR_CLEAR_FLAG(PWR_FLAG_WU);
 
-  // Enable pull down on SYS_WKUP pin
-  HAL_PWREx_EnableGPIOPullDown(PWR_GPIO_C, PWR_GPIO_BIT_5);
-  HAL_PWREx_EnablePullUpPullDownConfig();
+    // Enable pull down on SYS_WKUP pin
+    HAL_PWREx_EnableGPIOPullDown(PWR_GPIO_C, PWR_GPIO_BIT_5);
+    HAL_PWREx_EnablePullUpPullDownConfig();
 
-  // Enable RAM2 content retention
-  HAL_PWREx_EnableSRAM2ContentRetention();
+    // Enable RAM2 content retention
+    HAL_PWREx_EnableSRAM2ContentRetention();
 
-  /* Enable the WAKEUP PIN */
-  HAL_PWR_EnableWakeUpPin(PWR_WAKEUP_PIN5);
+    /* Enable the WAKEUP PIN */
+    HAL_PWR_EnableWakeUpPin(PWR_WAKEUP_PIN5);
 
-  /* Finally enter the standby mode */
-  HAL_PWR_EnterSTANDBYMode();
+    /* Finally enter the standby mode */
+    HAL_PWR_EnterSTANDBYMode();
 
 
     // Upon waking up, code will be executed from the beginning (like a reset)
