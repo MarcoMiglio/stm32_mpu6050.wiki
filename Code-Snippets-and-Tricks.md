@@ -321,3 +321,16 @@ void HAL_RTCEx_WakeUpTimerEventCallback(RTC_HandleTypeDef *hrtc)
 }
 ```
 
+
+#### Debug using printf
+
+In my project I relied on printf function for debugging purposes. To do so, the printf output can be redirected to the UART connected to the ST-Link. This can be done by adding this function into your main.c file.
+
+```
+// Function to redirect printf output to UART
+int _write(int file, char *ptr, int len)
+{
+  HAL_UART_Transmit(&huart2, (uint8_t *)ptr, len, HAL_MAX_DELAY);
+  return len;
+}
+```
