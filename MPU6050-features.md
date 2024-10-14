@@ -1,0 +1,13 @@
+# MPU6050 features
+
+This page lists the main features supported by the driver.
+
+### Motion Interrupt
+During motion interrupt the MPU6050 ticks the accelerometer axis at a configurable frequency (down to 1.25 Hz) while keeping all the other components into a low power state, reducing the necessary current to ~10 uA (plus 70-80 uA required by the voltage regulator).  
+The correct procedure to setup the motion interrupt is implemented by the function `void MPU6050_setupZeroMotionInt(I2C_HandleTypeDef *I2Cx, uint8_t duration, uint8_t threshold, int16_t* offsets)`
+
+### Zero Motion Interrupt
+
+
+### Internal FIFO buffer
+
