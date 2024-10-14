@@ -16,11 +16,25 @@ The motion duration (1 LSB = 1 ms) and motion threshold (1 LSB = 2 mg) can be co
 
 ### Zero Motion Interrupt
 Zero motion interrupt is used to generate an interrupt to revert the device operation when motion is no longer detected.  
-The setup procedure is similar to "Motion Interrupt", see the source file Core/Src/mpu6050.c .
+The setup procedure is similar to "Motion Interrupt", see the source file Core/Src/mpu6050.c.
+
 ```
 void MPU6050_setupZeroMotionInt(I2C_HandleTypeDef *I2Cx, uint8_t duration, uint8_t threshold, int16_t* offsets)
 ```
-In this case zero_motion_duration (1 LSB = 64 ms) and zero_motion_threshold (1 LSB = 2 mg) should be configured for longer duration (few seconds) and higher threshold to avoid entering sleep state while the device is still moving. The main difference between these two motion interrupts is related to the DHPF (digital high pass filter configuration): while the motion interrupt uses "hold-setting", meaning that the DHPF output is given by the difference between the current sample and the sample stored in the MPU6050 before entering sleep state, the zero motion interrupt is based on "High pass filtering" to remove the bias due to gravity and avoid erroneous trigger signals.
+In this case zero_motion_duration (1 LSB = 64 ms) and zero_motion_threshold (1 LSB = 2 mg) should be configured for longer duration (few seconds) and higher threshold to avoid entering sleep state while the device is still moving. The main difference between these two motion interrupts is related to the DHPF (digital high pass filter) configuration: while the motion interrupt uses "hold-setting", meaning that the DHPF output is given by the difference between the current sample and the sample stored in the MPU6050 before entering sleep state, the zero motion interrupt is based on "High pass filtering" to remove the bias due to gravity and avoid erroneous trigger signals.  
+
+In this application zero motion trigger was redirected to a GPIO pin configured as EXTI (External interrupt mode with rising edge trigger detection). The corresponding callback must be implemented to catch the interrupt event:
+
+```
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
+{
+  if(GPIO_Pin == IMU_Int1_Pin)
+  { 
+    // code here...
+    zero_mot_trg = true;
+  }
+}
+```
 
 ### Internal FIFO buffer
 
