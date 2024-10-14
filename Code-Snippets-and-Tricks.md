@@ -224,3 +224,26 @@ uint16_t buff_Head __attribute__((section(".ram2"))) __attribute__((aligned(4)))
 
 
 ### 2 - Stop mode 2
+
+In stop mode 2 the MCU reduces its current to ~ 6 uA while maintaining most of the settings.  
+Stop mode can be entered by using this code:
+
+```
+  // suspend tick and setup RTC interrupt
+  HAL_SuspendTick();
+  HAL_RTCEx_SetWakeUpTimer_IT(&hrtc, sleepTime, RTC_WAKEUPCLOCK_RTCCLK_DIV16);
+
+  /* Enter Stop mode 2 */
+  HAL_PWREx_EnterSTOP2Mode(PWR_STOPENTRY_WFI);
+```
+
+Tick must be suspended to avoid unintentionally awaking the MCU. In this case we used the internal RTC as wakeup source. The sleep time can be calculated using this general rule: 
+
+- Wake-up Time Base = (RTC_WAKEUPCLOCK_RTCCLK_DIV /(LSI)) ==> WakeUpCounter = Wake-up Time / Wake-up Time Base
+- RTC_WAKEUPCLOCK_RTCCLK_DIV = RTCCLK_Div16 = 16, Wake-up Time Base = 16 /(32KHz) = 0.0005 seconds
+  
+  ==> WakeUpCounter = Wake-up Time / Wake-up Time Base = 20 s / 0.0005 s ~= 40000
+
+   
+            
+
