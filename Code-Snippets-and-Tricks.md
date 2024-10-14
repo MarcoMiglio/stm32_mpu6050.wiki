@@ -62,19 +62,20 @@ In my case only accelerometer and gyroscope readings were selected, correspondin
 MPU6050 provides the possibility to generate an interrupt when the FIFO overflows. This would be useful to trigger the MCU activation, however there are few problems related to this feature as widely described [here](https://www.fpaynter.com/2019/10/mpu6050-fifo-buffer-management-study/). Briefly, the fifo count register updates even if a full packet has not been written in the FIFO yet, potentially resulting in data corruption if the FIFO is read during this "unlucky" cases. The correct fifo sequence should be as follows (if we are storing accel. and gyro. readings):
 
 ```
+Expected correct FIFO readings:
 | Ax Ay Az Gx Gy Gz Ax Ay Az Gx Gy Gz ... Ax Ay Az Gx Gy Gz Ax Ay Az Gx Gy Gz |
 
-// however, sometimes a full 12-byte packet is not written in a single shot, resulting in a potential data corruption:
+however, sometimes a full 12-byte packet is not written in a single shot, resulting in a potential data corruption:
 
-| Ax Ay Az Gx Gy Gz Ax Ay Az Gx Gy Gz ... Ax Ay Az Gx Gy Gz Ax Ay (packets not written yet) |
+| Ax Ay Az Gx Gy Gz Ax Ay Az Gx Gy Gz ... Ax Ay Az Gx Gy Gz Ax Ay (Az Gx Gy Gz not written yet) |
 
-// If the FIFO overflows with partially written packet:
+If the FIFO overflows with partially written packet:
                     
 | Gy Ay Az Gx Gy Gz Ax Ay Az Gx Gy Gz ... Ax Ay Az Gx Gy Gz Ax Ay Az Gx|
   ^                 ^   1st entire  ^     ^ last complete ^                          
 Overflow byte              packet               packet
 (Gz missing)
-
+(Ax overwritten)
 In this situation the first fifo byte would be Ay. There wouldn't be any way to skip the corrupted packet (Ay Az Gx Gy Gz) and move to the first entire packet if we are not sure that the overflowed packet was entirely written. Notice that fifo count stucks at 1024 even if the buffer has overflowed.
 ```
 This issue makes FIFO overflow useless in my application, given that there wouldn't be any way to reconstruct the measurements without knowing the exact position of the 1st byte in the FIFO. As an alternative solution I used a time based approach, keeping the MCU into stop mode 2 for the time necessary to completely fill the FIFO using 12-byte long packets and 4 Hz sampling rate. This can be done by configuring the RTC to generate an interrupt event to wake the MCU before the fifo overflows.
