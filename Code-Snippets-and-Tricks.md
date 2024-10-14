@@ -237,7 +237,7 @@ Stop mode can be entered by using this code:
   HAL_PWREx_EnterSTOP2Mode(PWR_STOPENTRY_WFI);
 ```
 
-Tick must be suspended to avoid unintentionally awaking the MCU. In this case we used the internal RTC as wakeup source. The sleep time can be calculated using this general rule: 
+Tick must be suspended to avoid unintentionally awaking the MCU. In this case we used the internal RTC as wakeup source. The **sleep time** can be calculated using this general rule: 
 
 - Wake-up Time Base = (RTC_WAKEUPCLOCK_RTCCLK_DIV /(LSI)) ==> WakeUpCounter = Wake-up Time / Wake-up Time Base
 - RTC_WAKEUPCLOCK_RTCCLK_DIV = RTCCLK_Div16 = 16, Wake-up Time Base = 16 /(32KHz) = 0.0005 seconds
@@ -245,7 +245,7 @@ Tick must be suspended to avoid unintentionally awaking the MCU. In this case we
   ==> WakeUpCounter = Wake-up Time / Wake-up Time Base = 20 s / 0.0005 s ~= 40000
 
    
-Upon waking up the MCU functionalities can be restored by using this lines:
+Upon **waking up the MCU** functionalities can be restored by using this lines:
 
 ```
     HAL_RTCEx_DeactivateWakeUpTimer(&hrtc);
@@ -255,5 +255,6 @@ Upon waking up the MCU functionalities can be restored by using this lines:
     SystemClock_Config();       
     HAL_ResumeTick();
 ```
-         
+
+See [Getting Started](./Getting-Started) for more details about the RTC setup, and external interrupts management.
 
