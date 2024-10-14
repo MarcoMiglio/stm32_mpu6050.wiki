@@ -137,7 +137,7 @@ void HAL_I2C_ErrorCallback(I2C_HandleTypeDef * hi2c){
 ```
 
 
-# STM32 MCU tricks
+# STM32 MCU sleep states - tricks
 
 
 Two different sleep conditions are used in this project: standby mode and stop mode2.
