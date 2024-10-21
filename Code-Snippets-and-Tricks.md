@@ -328,7 +328,6 @@ void HAL_RTCEx_WakeUpTimerEventCallback(RTC_HandleTypeDef *hrtc)
 A single pin can be used both for resuming system operation from standby mode (SYSWKUP) as well as to catch external interrupt events (EXTI). To do so, I followed this procedure: initialize the pin as EXTI, so CUBEIde will automatically generate all the call back functions to manage the NVIC; when the pin is needed as SYSWKUP, it can be reconfigured using the following code lines:
 
 ```
-// Function to redirect printf output to UART
   // disable IRQ:
   HAL_NVIC_DisableIRQ(EXTI9_5_IRQn);
   
