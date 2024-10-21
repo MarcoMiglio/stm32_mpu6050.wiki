@@ -322,6 +322,29 @@ void HAL_RTCEx_WakeUpTimerEventCallback(RTC_HandleTypeDef *hrtc)
 ```
 
 
+
+### Initialize pin as SYSWKUP
+
+A single pin can be used both for resuming system operation from standby mode (SYSWKUP) as well as to catch external interrupt events (EXTI). To do so, I followed this procedure: initialize the pin as EXTI, so CUBEIde will automatically generate all the call back functions to manage the NVIC; when the pin is needed as SYSWKUP, it can be reconfigured using the following code lines:
+
+```
+// Function to redirect printf output to UART
+  // disable IRQ:
+  HAL_NVIC_DisableIRQ(EXTI9_5_IRQn);
+  
+  // initialize pin as simple input:
+  GPIO_InitTypeDef GPIO_InitStruct = {0};
+  GPIO_InitStruct.Pin  = GPIO_PIN_5;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_PULLDOWN;
+  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
+
+  /* Enable the WAKEUP PIN */
+  HAL_PWR_EnableWakeUpPin(PWR_WAKEUP_PIN5);
+```
+
+
+
 ### Debug using printf
 
 In my project I relied on printf function for debugging purposes. To do so, the printf output can be redirected to the UART connected to the ST-Link. This can be done by adding this function into your main.c file.
