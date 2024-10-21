@@ -18,7 +18,7 @@ Select "NVIC Settings" and make sure to enable the event interrupt. This is nece
 
 # GPIO pins
 
-In the Pinout view window, enable PA9 as "GPIO_EXTI9". This pin is used to receive the zero motion interrupt signal while the MCU is in STOP MODE 2. In the same window select PC5 and click on "SYS_WKUP5", which will allow to wake up on motion events once the device has entered standby mode.
+In the Pinout view window, enable PC5 as "GPIO_EXTI9". This pin is used to receive the zero motion interrupt signal while the MCU is in STOP MODE 2. The same pin will be used as "SYS_WKUP5", which will allow to wake up on motion events once the device has entered standby mode.
 
 Select "System Core -> GPIO" and use this configuration for the PA9 pin in order to enable the internal pull-down resistor.
 
