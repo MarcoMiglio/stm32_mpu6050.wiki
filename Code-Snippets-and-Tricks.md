@@ -321,6 +321,13 @@ void HAL_RTCEx_WakeUpTimerEventCallback(RTC_HandleTypeDef *hrtc)
 }
 ```
 
+Remember also to initially deactivate the RTC wakeup event to prevent randomly waking up your microcontroller. This is achieved by adding the following line to your initialization code:
+
+```
+// Initially deactivate wakeup function:
+HAL_RTCEx_DeactivateWakeUpTimer(&hrtc);
+```
+
 
 
 ### Initialize pin as SYSWKUP
